@@ -2,7 +2,7 @@
 
 ## 2026-12-02
 
-- Draft "Team Workspaces for Agents", a follow-up to "Workspaces for Agents" that checks Cursor Projects, the new Claude Projects, Amp Spaces, Vercel Board, and Buzz against its six requirements for team agent tools.
+- Draft "Multiplayer for Agents", a follow-up to "Workspaces for Agents" that checks Cursor Projects, the new Claude Projects, Amp Spaces, Vercel Board, and Buzz against its six requirements for team agent tools.
 
 ## 2026-11-24
 
