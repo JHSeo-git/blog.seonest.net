@@ -1,5 +1,32 @@
 # Changelog
 
+## 2026-12-02
+
+- Illustrate kernel isolation, credential proxying, CPU billing, and test execution in “Sandboxes for Agents” and move the tool-call diagram next to the spreadsheet example.
+- Close “Sandboxes for Agents” with a section on agents moving off the laptop, citing Cursor, Stripe, and Ramp, and note which sandbox services can be installed on in-house servers.
+- Update “Wikis for Agents” for OKF v0.2 and v0.3, the spec's move to its own organization, and openwiki through v0.9.0.
+- Rewrite the opening of the post on delegating only what you can review, and unpack its vibe coding and backpressure passages.
+- Tighten “Wikis for Agents”: new section titles, a closing that quotes Karpathy on why wikis get abandoned, and a collapsed aside on personal usage.
+- Note in “Workspaces for Agents” that Orca and T3 Code now let teammates join in.
+- Add voice and source-checking rules to the blog writing principles, a source lens to the review skill, and a pointer to both from `AGENTS.md`.
+
+## 2026-12-01
+
+- Update the opening of the sandboxes post for current Claude Code defaults: auto mode decides whether to ask, and the sandbox, off by default, decides what a command can reach.
+- Clarify in the sandboxes post that the token savings come from running code rather than from the sandbox, and add Claude Code's experimental Code Mode.
+
+## 2026-11-30
+
+- Clarify the Agent Development Lifecycle post with a shopping chatbot example that connects production traces to evaluation before the next deploy.
+- Rewrite the AIDLC post's opening around one feature that is coded in two days but still ships on day ten, and say what the post covers.
+- Update the AIDLC post for AI-DLC 2.11: the `/aidlc` command and installer, five phases with workflow profiles, the Operation phase, the four tenets, and automatic Construction checkpoints.
+- Move the RDF rationale under the RDF section and rewrite the closing of the ontologies post.
+- Polish the Korean prose of the post on delegating only what you can review.
+
+## 2026-11-25
+
+- Polish the Korean prose across seven published blog posts, including the opening and closing sections on ontologies and shared agent workspaces.
+
 ## 2026-11-24
 
 - Polish the Korean prose in three notes and expand the code review note to show how people and agents can review the same PR.
