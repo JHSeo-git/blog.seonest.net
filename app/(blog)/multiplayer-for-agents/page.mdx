@@ -38,6 +38,12 @@ export const metadata = {
 
 이번에 본 서비스를 이 여섯 가지에 하나씩 대 봤습니다. 팀 요금제에서 쓸 수 있다는 말과 팀이 함께 쓴다는 말은 같은 뜻이 아니었습니다.
 
+팀이 함께 쓰는 기능에 서비스들이 붙이는 이름이 멀티플레이어(multiplayer)입니다. 원래는 여러 사람이 한 게임에 함께 들어가 플레이한다는 뜻의 게임 용어입니다. Figma는 2016년에 여러 사람이 같은 파일을 동시에 편집하는 기능을 내놓으면서, 협동 멀티플레이어 게임에서 착안했다며 [이 기능을 멀티플레이어라고 불렀습니다](https://www.figma.com/blog/multiplayer-editing-in-figma/)("Our implementation is called “multiplayer” since it was inspired by cooperative multiplayer games").
+
+에이전트 도구도 같은 말을 쓰지만 가리키는 범위는 서로 다릅니다. Cursor는 Projects에 팀원을 초대하는 기능을 [멀티플레이어 지원](https://cursor.com/ko/blog/projects-multiplayer)이라고 발표하면서, 지금까지 멀티 에이전트 시스템은 한 사람만을 위한 것이었다고 설명했습니다. Amp에서는 팀원이 같은 스레드에 함께 프롬프트를 넣는 기능의 이름이 [Multiplayer](https://ampcode.com/docs/collaborate/multiplayer)입니다. Microsoft도 11월 17일 Ignite에서 Copilot Workspaces를 발표하면서, 지금까지 AI와의 상호작용은 대부분 싱글 플레이어였다고 [말했습니다](https://www.microsoft.com/en-us/copilot/blog/2026/11/17/copilot-at-microsoft-ignite-expanding-whats-possible-with-intelligence-built-for-work/)("Until now, AI interactions have mostly been single player").
+
+이 글에서 멀티플레이어는 한 공간에 사람 여럿과 에이전트 여럿이 함께 들어와, 같은 컨텍스트와 작업 현황을 보고 서로 일을 이어받을 수 있는 상태를 가리킵니다. 팀 요금제에서 쓸 수 있어도 이 상태가 아니면 멀티플레이어로 보지 않았고, 뒤에 나오는 기준표는 서비스마다 이 상태에 얼마나 가까운지를 여섯 요건으로 따져 본 것입니다.
+
 > 이 글의 내용은 2026년 12월 2일에 각 서비스의 공식 문서와 블로그, changelog에서 확인한 것입니다. 나온 지 얼마 안 된 기능이 많아서 금방 바뀔 수 있습니다.
 
 ## 팀원을 들일 수 있는 곳은 Cursor와 Amp입니다
@@ -62,7 +68,7 @@ Claude의 새 Projects는 11월 30일에 [Team과 Enterprise 요금제에도 베
 - Cursor에서는 프로젝트에 들어온 팀원마다 [자기 채팅을 따로 받습니다](https://docs.grok.com/build/agents-window/agent/projects.md). 발표 글이 말하는 실시간 협업은 에이전트끼리 하는 일입니다. 팀원들의 에이전트가 [실시간으로 서로의 작업을 고려해 계획을 세우고 서로 막힌 부분을 풀어 준다](https://cursor.com/ko/blog/projects-multiplayer)고 합니다.
 - [Loom](https://loomm.ai/)은 사무 업무용 데스크톱 에이전트로 시작한 한국 서비스입니다. Team 요금제에서 AI 세션을 공유하면 팀원이 그 세션을 이어받습니다. 공유한 세션에서는 지시와 AI가 세운 계획, 실행 순서, 중간 결과와 최종 결과가 보여서, 팀원이 [AI가 잘못 해석했거나 빠뜨린 단계를 찾을 수 있습니다](https://loomm.ai/docs/en/team). 실시간으로 함께 쓸 수 있는지는 확인하지 못했습니다.
 - ChatGPT의 공유 프로젝트에서는 채팅을 같이 이어 쓰지 않고 [갈라서 씁니다](https://help.openai.com/en/articles/10169521-projects-in-chatgpt)("branched, not collaborated on synchronously").
-- Microsoft가 11월 17일 Ignite에서 발표한 [Copilot Workspaces](https://www.microsoft.com/en-us/copilot/blog/2026/11/17/copilot-at-microsoft-ignite-expanding-whats-possible-with-intelligence-built-for-work/)에서는 사람이 댓글을 남기면 에이전트가 그 댓글을 가져가 처리합니다. 사람끼리 실시간으로 함께 편집하는지는 확인하지 못했습니다.
+- Microsoft의 [Copilot Workspaces](https://www.microsoft.com/en-us/copilot/blog/2026/11/17/copilot-at-microsoft-ignite-expanding-whats-possible-with-intelligence-built-for-work/)에서는 사람이 댓글을 남기면 에이전트가 그 댓글을 가져가 처리합니다. 사람끼리 실시간으로 함께 편집하는지는 확인하지 못했습니다.
 
 제가 확인한 범위에서는 한 화면에서 동시에 일하는 서비스보다, 다른 사람이 하던 일을 넘겨받거나 에이전트를 사이에 두고 번갈아 일하는 서비스가 많았습니다.
 
