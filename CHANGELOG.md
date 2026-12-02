@@ -9,6 +9,7 @@
 - Tighten “Wikis for Agents”: new section titles, a closing that quotes Karpathy on why wikis get abandoned, and a collapsed aside on personal usage.
 - Note in “Workspaces for Agents” that Orca and T3 Code now let teammates join in.
 - Add voice and source-checking rules to the blog writing principles, a source lens to the review skill, and a pointer to both from `AGENTS.md`.
+- Update dependencies to the latest compatible versions, including Next.js 16.4.6, which clears every open security advisory; ESLint 9 and TypeScript 6 stay pinned for lint-plugin compatibility.
 
 ## 2026-12-01
 
