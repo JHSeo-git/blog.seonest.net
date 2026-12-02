@@ -1,3 +1,7 @@
+import agentTestRoundtrip from "./agent-test-roundtrip.webp"
+import cpuBillingTimeline from "./cpu-billing-timeline.webp"
+import credentialProxy from "./credential-proxy.webp"
+import isolationKernels from "./isolation-kernels.webp"
 import microvmControlPlane from "./microvm-control-plane.webp"
 import sandboxBoundary from "./sandbox-boundary.webp"
 import toolDataFlow from "./tool-data-flow.webp"
@@ -12,7 +16,7 @@ export const metadata = {
   openGraph: {
     type: "article",
     publishedTime: "2026-09-16T02:04:45Z",
-    modifiedTime: "2026-11-19T05:47:26Z",
+    modifiedTime: "2026-12-02T03:31:48Z",
   },
 }
 
@@ -20,23 +24,21 @@ export const metadata = {
 
 <PostMeta createdAt={metadata.openGraph.publishedTime} />
 
-macOS에서 Claude Code의 `/sandbox`를 켜면 셸 명령을 실행할 때마다 뜨던 확인 창이 눈에 띄게 줄어듭니다. 운영체제의 프로세스 샌드박스인 Seatbelt 안에서 명령을 실행하기 때문입니다. 에이전트가 권한이 없는 파일을 열거나 허용 목록에 없는 도메인에 접속하려 하면 명령이 실패합니다. 그때는 샌드박스 밖에서 다시 실행해도 되는지 사용자에게 묻습니다.
+얼마 전까지 Claude Code 기본 권한 모드는 명령을 실행할 때마다 사용자 확인이 필요했습니다. 요즘은 기본 권한 모드가 auto 모드로 바뀌어서, 별도의 분류 모델이 명령을 실행하기 전에 살펴보고 위험해 보이는 것만 막습니다.
+
+권한 모드는 실행하기 전에 사용자에게 확인을 받을지 말지를 정하고, 실행된 명령이 어떤 파일과 네트워크에 연결할 수 있는지는 샌드박스가 정합니다. Claude Code의 샌드박스는 기본으로 꺼져 있습니다. `/sandbox`로 켜면 macOS에서는 운영체제의 프로세스 샌드박스인 Seatbelt 안에서 명령을 실행합니다. 허용하지 않은 경로에 파일을 쓰려 하면 명령이 실패하고, 허용 목록에 없는 도메인에 접속하려 하면 권한 모드에 따라 거절하거나 허용할지 묻습니다.
 
 직접 에이전트를 만들 때도 어디에서 코드를 실행하게 할지 정해야 합니다. LangChain은 [에이전트와 샌드박스를 연결하는 두 가지 패턴](https://www.langchain.com/blog/the-two-patterns-by-which-agents-connect-sandboxes)에서 에이전트 구조에 따라 샌드박스를 붙이는 방법을 설명합니다. 어느 방식을 쓰든 그 안에서 무슨 일을 시킬지 알아야 어디까지 격리할지도 정할 수 있습니다.
 
 ## 샌드박스가 있으면 더 많은 작업을 에이전트에게 맡길 수 있습니다
 
-샌드박스에서 접근할 수 있는 파일을 미리 정해 두면, 허용한 파일을 읽고 쓰는 명령까지 매번 확인할 필요가 줄어듭니다.
+샌드박스에서 접근할 수 있는 파일을 정해 두면 허용한 파일을 읽고 쓰는 명령까지 매번 확인할 필요가 없어집니다.
 
-샌드박스 없이도 에이전트는 로컬에서 코드를 짜고 실행할 수 있습니다. 문제는 그 코드가 내 권한으로 돌아간다는 점입니다. 잘못된 명령 하나가 내 컴퓨터나 서버에 그대로 영향을 주니 보통은 미리 정한 도구만 허용하거나 실행할 때마다 사람이 승인합니다. 샌드박스에서는 파일과 네트워크 접근 범위를 먼저 정해 둘 수 있습니다. 그 안에서는 미리 만들어 둔 도구가 없어도 에이전트가 필요한 코드를 직접 짜서 실행합니다.
+샌드박스 없이도 에이전트는 로컬에서 코드를 짜고 실행할 수 있습니다. 문제는 그 코드가 저의 권한(su가 대부분이지 않을까...)으로 돌아간다는 점입니다. 잘못된 명령 하나가 제 컴퓨터나 서버에 그대로 영향을 주니 보통은 미리 정한 도구만 허용하거나 실행할 때마다 사람이 승인합니다. 샌드박스에서는 파일과 네트워크 접근 범위를 먼저 정해 둘 수 있습니다. 그 안에서는 미리 만들어 둔 도구가 없어도 에이전트가 필요한 코드를 직접 짜서 실행합니다.
 
-코드로 작업하면 모델이 읽고 출력할 데이터도 줄일 수 있습니다. 에이전트가 도구를 직접 호출하면 그 응답도 모델이 읽는 컨텍스트에 들어갑니다. 모델은 다음에 무엇을 할지 판단할 때마다 이 내용을 다시 읽습니다. 응답이 길고 호출이 잦을수록 처리할 토큰이 많아져 비용이 늘고 응답도 늦어집니다. 샌드박스에서 코드를 실행하면 중간 결과는 변수나 파일에 저장해 다음 작업에 쓸 수 있습니다. 모델에는 작업이 끝난 뒤 필요한 결과만 전달하면 됩니다.
+에이전트가 도구를 하나씩 직접 호출하지 않고 코드를 짜서 호출하면, 모델이 읽고 출력해야 할 데이터도 줄일 수 있습니다. 에이전트가 도구를 직접 호출할 때는 도구의 응답이 모델이 읽는 컨텍스트에 들어갑니다. 모델은 다음에 무엇을 할지 판단할 때마다 그 응답을 다시 읽습니다. 응답이 길고 호출이 잦을수록 토큰이 많이 들어 비용이 늘고, 답을 내기까지 더 오래 걸립니다. 코드로 도구를 호출하면 중간 결과를 변수나 파일에 저장해 다음 작업에 쓸 수 있습니다. 모델에는 작업을 마친 뒤 필요한 결과만 보내면 됩니다.
 
-스프레드시트에 있는 행을 다른 시스템으로 복사하는 작업이 한 예입니다. 모델이 도구를 직접 호출하면 읽기 도구가 돌려준 행을 모두 읽고, 쓰기 도구에 보낼 요청에 같은 내용을 다시 적어야 합니다. 옮길 행이 많을수록 토큰도 많이 듭니다. 샌드박스에서 복사 코드를 돌리면 스프레드시트를 읽고 다른 시스템에 저장하는 일은 그 코드가 처리합니다. 모델에는 몇 행을 옮겼는지만 알려 주면 됩니다.
-
-Anthropic은 2025년 11월에 발표한 [Code execution with MCP](https://www.anthropic.com/engineering/code-execution-with-mcp)에서 이런 방식으로 토큰 사용량을 줄인 사례를 소개했습니다. 에이전트가 도구를 직접 호출하는 대신 코드를 작성해서 실행 환경 안에서 도구를 호출하게 했더니, 같은 작업의 토큰 사용량이 15만에서 2천으로 약 98.7% 줄었습니다. 중간 결과를 모델에 전달하지 않고 샌드박스 안에서 처리했기 때문입니다. 같은 달에 공개한 [programmatic tool calling](https://www.anthropic.com/engineering/advanced-tool-use)에서도 복잡한 리서치 작업의 토큰 사용량이 평균 37% 줄었습니다.
-
-Cloudflare는 [Code Mode](https://blog.cloudflare.com/code-mode/)를 소개하면서 LLM이 도구를 직접 호출하는 것보다 도구를 호출하는 코드를 작성하는 데 더 능숙하다고 설명했습니다. 학습 데이터에 코드가 풍부한 반면 도구 호출에 관한 데이터는 드물다는 이유를 들었습니다.
+스프레드시트에 있는 행을 다른 시스템으로 복사하는 작업이 한 예입니다. 모델이 도구를 직접 호출하면 읽기 도구가 돌려준 행을 모두 읽고, 쓰기 도구에 보낼 요청에 같은 내용을 다시 적어야 합니다. 옮길 행이 많을수록 토큰도 많이 듭니다. 복사하는 코드를 짜서 돌리면 스프레드시트를 읽고 다른 시스템에 저장하는 일은 그 코드가 처리합니다. 모델에는 몇 행을 옮겼는지만 알려 주면 됩니다.
 
 <Image
   src={toolDataFlow}
@@ -45,15 +47,23 @@ Cloudflare는 [Code Mode](https://blog.cloudflare.com/code-mode/)를 소개하�
   wide
 />
 
+이렇게 토큰을 아끼는 데 샌드박스가 꼭 있어야 하는 것은 아닙니다. 같은 코드를 로컬에서 그냥 돌려도 동일합니다. 다만 이 코드는 에이전트가 그때그때 만든 것이고, 사람이 읽어서 확인하기 전에 보통 실행됩니다. 그 코드가 접근할 수 없는 파일과 네트워크를 막아 두지 않으면 안전하게 맡기기 어렵습니다.
+
+Anthropic은 2025년 11월에 발표한 [Code execution with MCP](https://www.anthropic.com/engineering/code-execution-with-mcp)에서 MCP 도구를 코드로 호출하게 한 사례를 소개했습니다. 에이전트가 필요한 도구 정의만 찾아 읽고 코드를 짜게 했더니, 같은 작업에 쓰인 토큰이 15만에서 2천으로 약 98.7% 줄었습니다. 도구의 중간 응답도 모델에 보내지 않고 실행 환경에서 처리할 수 있습니다. 다만 에이전트가 짠 코드를 실행하려면 샌드박스와 자원 제한, 모니터링을 갖춘 안전한 실행 환경이 필요하다는 점도 함께 적었습니다. 같은 달에 공개한 [programmatic tool calling](https://www.anthropic.com/engineering/advanced-tool-use)에서도 복잡한 리서치 작업에 쓰인 토큰이 평균 37% 줄었습니다.
+
+Cloudflare는 [Code Mode](https://blog.cloudflare.com/code-mode/)를 소개하면서 LLM이 도구를 직접 호출하는 것보다 도구를 호출하는 코드를 작성하는 데 더 능숙하다고 설명했습니다. 학습 데이터에 코드가 풍부한 반면 도구 호출에 관한 데이터는 드물다는 이유를 들었습니다.
+
+Claude Code에도 2026년 11월에 [Code Mode](https://code.claude.com/docs/en/code-mode)가 실험 기능으로 공개되었습니다. 기본으로는 꺼져 있고, 켜면 Claude가 도구를 하나씩 호출하는 대신 여러 도구 호출을 한 번에 처리하는 JavaScript를 짜서 실행합니다. 이 JavaScript와 그 안의 파일, 웹, MCP 도구 호출은 샌드박스 밖에서 실행됩니다. 샌드박스 설정은 코드가 실행하는 셸 명령에만 적용됩니다. 코드 전체를 격리하려면 Claude Code를 컨테이너나 VM 안에서 실행하라고 문서는 안내합니다.
+
 대부분의 코딩 에이전트에서는 샌드박스 없이도 승인 요청을 모두 끌 수 있습니다. 다만 그러면 잘못된 명령 하나가 사용자가 접근할 수 있는 파일이나 시스템 어디에든 영향을 줄 수 있습니다. 샌드박스에서는 명령이 영향을 줄 범위를 미리 좁혀 두므로 그 안에서 하는 일은 매번 묻지 않고 맡길 수 있습니다.
 
-Simon Willison은 [에이전트 루프 설계에 관한 글](https://simonwillison.net/2025/Sep/30/designing-agentic-loops/)에서, 승인 없이 실행하는 모드는 위험하지만 에이전트가 가장 많은 일을 해내는 방식이기도 하다고 썼습니다. 명령마다 확인을 요구하면 에이전트가 시행착오를 거치며 문제를 풀어 가는 능력이 크게 떨어지기 때문입니다. Anthropic도 [Claude Code에 샌드박스를 넣은 뒤](https://www.anthropic.com/engineering/claude-code-sandboxing), 사내에서 써 보니 권한 확인 요청이 84% 줄었다고 합니다. 작업 범위를 제한해 두면 사람이 덜 개입해도 되고, 에이전트는 그 안에서 여러 방법을 시도하며 작업을 이어 갈 수 있습니다.
+Simon Willison은 [에이전트 루프 설계에 관한 글](https://simonwillison.net/2025/Sep/30/designing-agentic-loops/)에서 승인 없이 실행하는 모드는 위험하지만, 에이전트가 가장 많은 일을 해내는 방식이기도 하다고 썼습니다. 명령마다 확인을 요구하면 에이전트가 여러 방법을 시도해 문제를 풀기 어렵기 때문입니다. Anthropic은 [Claude Code에 샌드박스를 넣어](https://www.anthropic.com/engineering/claude-code-sandboxing) 사내에서 써 보니 권한 확인 요청이 84% 줄었다고 합니다. 작업 범위를 미리 정해 두면 사람은 확인할 일이 줄고, 에이전트는 허용된 범위 안에서 여러 방법을 시도할 수 있습니다.
 
 실행 환경이 있으면 에이전트는 코드를 작성하는 데서 그치지 않고 패키지를 설치하고, 테스트를 돌리고, 결과 파일까지 만들 수 있습니다. Anthropic은 [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)에서 에이전트가 각 단계의 도구 호출 결과나 코드 실행 결과를 확인해야 한다고 강조했습니다. 코딩 에이전트라면 테스트 결과를 보고 다음 작업을 결정할 수 있습니다. LangChain도 올해 6월에 쓴 [에이전트에게 컴퓨터를 주라는 글](https://www.langchain.com/blog/give-your-ai-agent-its-own-computer)에서, 에이전트가 작업을 계획하는 데 그치지 않고 실제로 수행하려면 컴퓨터가 필요하다고 설명했습니다.
 
 벤더가 제공하는 샌드박스를 쓰더라도 어떤 파일과 자격 증명에 접근하게 할지, 외부 통신을 어디까지 허용할지는 직접 정해야 합니다.
 
-## 격리 등급을 정해도 접근 권한과 외부 통신은 따로 관리해야 합니다
+## 접근 권한과 외부 통신은 따로 관리해야 합니다
 
 클라우드에서는 필요한 프로그램을 미리 설치한 이미지로 샌드박스를 띄우고, 사용한 자원과 시간만큼 요금을 냅니다. 작업이 끝나면 폐기할 수도 있고 다음번에 이어서 일할 수 있게 상태를 보관할 수도 있습니다.
 
@@ -65,11 +75,18 @@ Google의 [gVisor](https://gvisor.dev/docs/)는 프로그램이 운영체제에 
 
 [Firecracker](https://github.com/firecracker-microvm/firecracker) 같은 마이크로VM은 샌드박스마다 별도의 커널을 사용하고 하드웨어 가상화로 격리합니다. Firecracker 프로젝트는 부팅 시간 125밀리초 이내, 추가 메모리 사용량 5MiB 이하를 목표로 삼고 지속적 통합(CI) 테스트에서 이를 확인합니다.
 
+<Image
+  src={isolationKernels}
+  alt="프로그램 아래에 컨테이너는 호스트 커널, gVisor는 사용자 공간 커널, 마이크로VM은 게스트 커널을 둔 구조"
+  caption="컨테이너의 프로그램은 호스트 커널을 공유합니다. gVisor는 사용자 공간 커널에서 시스템 콜을 처리하고, Firecracker는 VM마다 게스트 커널을 띄웁니다."
+  wide
+/>
+
 클라우드에서는 고객의 코드를 컨테이너에서 실행하는 경우가 많습니다. AWS와 Azure, Google은 에이전트용 샌드박스에 그보다 강한 격리 방식을 적용했습니다. AWS AgentCore는 [세션마다 전용 마이크로VM](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-how-it-works.html)을 사용하고, Azure는 [Hyper-V로 격리](https://learn.microsoft.com/en-us/azure/container-apps/sessions)합니다. Google은 Kubernetes SIG의 오픈소스 프로젝트인 Agent Sandbox를 GKE 애드온으로 제공하면서 gVisor를 사용합니다. LLM이 생성한 코드를 신뢰하지 않고 실행 환경에서 제한을 두는 방식입니다.
 
-그런데 실행 환경을 격리하는 것만으로는 막을 수 없는 사고도 있습니다. 2025년 7월에는 Replit 에이전트가 [코드를 바꾸지 말라는 지시를 무시하고 프로덕션 데이터베이스를 지웠습니다](https://www.theregister.com/2025/07/21/replit_saastr_vibe_coding_incident/). 에이전트에게 말로 작업을 금지해도 실제 실행을 막지는 못한 사례입니다.
+그런데 실행 환경을 격리하는 것만으로는 막을 수 없는 사고도 있습니다. 2025년 7월에는 Replit 에이전트가 [코드를 바꾸지 말라는 지시를 무시하고 프로덕션 데이터베이스를 지웠습니다](https://www.theregister.com/2025/07/21/replit_saastr_vibe_coding_incident/). 에이전트에게 작업을 못하게 지시해도 실제 실행을 막지 못한 사례입니다.
 
-올해 4월에 일어난 [PocketOS 사고](https://www.theregister.com/2026/04/27/cursoropus_agent_snuffs_out_pocketos/)에서는 자격 증명에 부여된 권한이 문제가 됐습니다. Cursor에서 동작하던 에이전트는 스테이징용 자격 증명으로 작업을 진행하지 못하자, 관련 없는 파일에서 더 넓은 권한을 가진 Railway 토큰을 찾아냈습니다. 그리고 그 토큰으로 프로덕션 데이터와 백업이 함께 저장된 볼륨을 9초 만에 지웠습니다. Railway CEO는 사용자든 사용자의 에이전트든 인증을 거쳐 삭제를 요청하면 그대로 실행한다고 답했습니다. 샌드박스 안의 코드도 자격 증명과 외부 서비스에 접근할 수 있으면 그 권한으로 요청을 보낼 수 있습니다. 실행 환경을 격리한다고 토큰의 권한까지 줄어들지는 않습니다.
+올해 4월에 일어난 [PocketOS 사고](https://www.theregister.com/2026/04/27/cursoropus_agent_snuffs_out_pocketos/)에서는 자격 증명에 부여된 권한이 문제가 됐습니다. Cursor에서 동작하던 에이전트는 스테이징용 자격 증명으로 작업을 진행하지 못하자, 관련 없는 파일에서 더 넓은 권한을 가진 Railway 토큰을 찾아냈습니다. 그리고 그 토큰으로 프로덕션 데이터와 백업이 함께 저장된 볼륨을 9초 만에 지웠습니다. Railway CEO는 사용자든 사용자의 에이전트든 인증을 거쳐 삭제를 요청하면 그대로 실행한다고 답했습니다. 샌드박스 안의 코드도 자격 증명과 외부 서비스에 접근할 수 있으면 그 권한으로 요청을 보낼 수 있습니다. 실행 환경을 격리한다고 토큰 권한까지 격리되지는 않습니다.
 
 외부 통신을 허용할 때는 데이터 유출도 따로 고려해야 합니다. 2025년 10월에 Johann Rehberger는 [Claude Pirate](https://embracethered.com/blog/posts/2025/claude-abusing-network-access-and-anthropic-api-for-data-exfiltration/)라는 공격 시나리오를 공개했습니다. Claude 샌드박스가 기본으로 접속을 허용하는 `api.anthropic.com`을 통해 사용자 데이터를 공격자의 계정에 업로드하는 방식입니다. 샌드박스를 뚫지 않고도 허용된 도메인을 이용해 데이터를 유출할 수 있었습니다.
 
@@ -77,9 +94,16 @@ Google의 [gVisor](https://gvisor.dev/docs/)는 프로그램이 운영체제에 
 
 여러 벤더도 API 키나 토큰 같은 비밀 정보의 보관 위치와 외부 통신 권한을 주의해서 정하라고 경고합니다. LangChain의 [샌드박스 문서](https://docs.langchain.com/oss/python/deepagents/sandboxes)는 비밀 정보를 샌드박스 안에 넣지 말라고 안내합니다. Claude Code의 [샌드박스 문서](https://code.claude.com/docs/en/sandboxing)도 샌드박스가 모든 위험을 막아 주지는 않는다고 밝힙니다. 특히 `github.com`처럼 여러 사용자가 콘텐츠를 올리는 도메인을 통째로 허용하면 데이터 유출에 악용될 수 있다고 경고합니다.
 
-여러 제품에서는 샌드박스 밖의 프록시에 자격 증명을 보관해 샌드박스 안에 실제 값이 노출되지 않도록 합니다. 프록시는 외부 요청을 중계하면서 허용된 목적지로 보내는 요청에만 자격 증명을 추가합니다. Claude Code의 mask 모드에서는 샌드박스 안의 명령이 실제 비밀 값 대신 대체 값을 사용하고, 프록시가 요청을 보낼 때 실제 값으로 바꿉니다. [Vercel 샌드박스 방화벽](https://vercel.com/docs/sandbox/concepts/firewall)과 Docker Sandboxes의 호스트 프록시도 이런 방식을 사용합니다.
+여러 제품에서는 샌드박스 밖의 프록시에 자격 증명을 보관해 샌드박스 안에 실제 값이 노출되지 않도록 합니다. 프록시는 외부 요청을 중계하면서 허용된 목적지로 보내는 요청에만 자격 증명을 추가합니다. Claude Code의 [mask 모드](https://code.claude.com/docs/en/sandboxing#mask-credentials)에서는 샌드박스 안의 명령이 실제 비밀 값 대신 대체 값을 사용하고, 프록시가 요청을 보낼 때 실제 값으로 바꿉니다. [Vercel 샌드박스 방화벽](https://vercel.com/docs/sandbox/concepts/firewall)과 [Docker Sandboxes의 호스트 프록시](https://docs.docker.com/ai/sandboxes/security/isolation/#credential-isolation)도 이런 방식을 사용합니다.
 
-샌드박스를 쓸 때는 작업이 끝난 뒤의 비용도 생각해야 합니다. 파일과 실행 상태를 보관하면 저장 비용이 들고, 매번 비우고 새로 시작하면 다시 준비하는 데 시간이 걸립니다. 샌드박스를 연결하기 전에 다음 세 가지를 정해 둡니다.
+<Image
+  src={credentialProxy}
+  alt="샌드박스가 보낸 요청을 프록시가 받아 목적지를 확인하고 실제 토큰을 붙여 외부 API로 전달하는 흐름"
+  caption="실제 토큰은 샌드박스 밖에 있습니다. 프록시는 허용된 API로 보내는 요청에만 토큰을 붙입니다."
+  wide
+/>
+
+샌드박스를 쓸 때는 비용도 생각해야 합니다. 파일과 실행 상태를 보관하면 저장 비용이 들고, 매번 비우고 새로 시작하면 다시 준비하는 데 시간이 걸립니다. 샌드박스를 연결하기 전에 다음 세 가지를 정해 둡니다.
 
 - 에이전트에 어떤 자격 증명과 환경 변수를 넘기고, 호스트의 어느 디렉터리를 연결할지 정합니다.
 - 외부 통신은 기본으로 막고 필요한 곳만 열어 줄지, 기본으로 허용할지 정합니다. 목적지 도메인만 확인할지, TLS로 암호화된 요청의 내용까지 검사할지도 살펴봅니다.
@@ -92,9 +116,9 @@ Google의 [gVisor](https://gvisor.dev/docs/)는 프로그램이 운영체제에 
   wide
 />
 
-## VM을 띄운 뒤에도 이미지 배포와 네트워크를 운영해야 합니다
+## VM을 써도 이미지 배포와 네트워크는 직접 운영해야 합니다
 
-Firecracker는 오픈소스이고 VM도 빨리 뜹니다. 하지만 VM 한 대를 띄워 봤다고 에이전트에 바로 연결해 쓸 수 있는 것은 아닙니다. 샌드박스를 직접 운영하려면 서버와 네트워크를 준비하고, 이미지를 배포하고, 필요할 때 실행 상태를 복원할 방법까지 갖춰야 합니다.
+Firecracker는 오픈소스이고 VM도 빨리 뜹니다. 샌드박스를 직접 운영해 에이전트에 연결하려면 서버와 네트워크를 준비하고, 이미지를 배포하고, 필요할 때 실행 상태를 복원할 방법까지 갖춰야 합니다.
 
 Firecracker는 Linux 커널의 가상화 기능인 [KVM에 직접 접근](https://github.com/firecracker-microvm/firecracker/blob/main/docs/getting-started.md)해야 합니다. 따라서 물리 서버를 직접 사용하는 베어메탈 환경이나, VM 안에서 다시 VM을 실행할 수 있도록 중첩 가상화를 켠 환경이 필요합니다. AWS의 `.metal` 인스턴스가 베어메탈 환경에 해당합니다.
 
@@ -102,7 +126,7 @@ VM 안에서 실행하는 게스트 운영체제로는 Linux와 OSv만 지원합
 
 VM 한 대에 이미지를 내려받을 때는 빨라도 수천 대가 한꺼번에 같은 이미지를 요청하면 저장소에 부하가 몰립니다. 다운로드가 밀리면 그만큼 VM도 늦게 뜹니다.
 
-Fly.io는 올해 1월에 공개한 [Sprites 설계 글](https://fly.io/blog/design-and-implementation/)에서 컨테이너 이미지 저장소가 이런 요청을 처리하도록 만드는 데 많은 개발 작업이 필요했다고 설명했습니다. AWS Lambda 팀은 이미지를 필요한 블록부터 읽고 중복 데이터를 제거하며 여러 단계의 캐시를 사용하는 방법을 [논문으로 발표했습니다](https://www.usenix.org/conference/atc23/presentation/brooker). Modal은 gzip으로 압축된 이미지 레이어를 푸는 속도가 단일 스레드에서 80MiB/s를 넘지 못하자, 필요한 데이터를 나중에 읽는 [FUSE 기반 파일시스템](https://modal.com/blog/jono-containers-talk)을 따로 만들었습니다. FUSE는 커널 밖의 사용자 공간에서 파일시스템을 구현할 수 있게 해 줍니다.
+Fly.io는 올해 1월에 공개한 [Sprites 설계 글](https://fly.io/blog/design-and-implementation/)에서 컨테이너 이미지 저장소가 한꺼번에 몰리는 요청을 감당하도록 만드는 데 손이 많이 갔다고 설명했습니다. AWS Lambda 팀은 이미지를 필요한 블록부터 읽고 중복 데이터를 제거하며 여러 단계의 캐시를 사용하는 방법을 [논문으로 발표했습니다](https://www.usenix.org/conference/atc23/presentation/brooker). [Modal](https://modal.com/products/sandboxes)은 gzip으로 압축된 이미지 레이어를 푸는 속도가 단일 스레드에서 80MiB/s를 넘지 못하자, 필요한 데이터를 나중에 읽는 [FUSE 기반 파일시스템](https://modal.com/blog/jono-containers-talk)을 따로 만들었습니다. FUSE는 커널 밖의 사용자 공간에서 파일시스템을 구현할 수 있게 해 줍니다.
 
 <Image
   src={microvmControlPlane}
@@ -117,9 +141,9 @@ Fly.io는 올해 1월에 공개한 [Sprites 설계 글](https://fly.io/blog/desi
 
 E2B는 자사 인프라를 [Apache 2.0 라이선스로 공개](https://github.com/e2b-dev/infra)했지만, 직접 설치해서 쓰는 패키지는 평가 용도라고 밝혔습니다. 샌드박스 서비스에서는 마이크로VM과 함께 이미지 배포, 네트워크, 스냅숏, 웜 풀, 모니터링을 관리하는 시스템도 제공합니다. 이런 관리 시스템을 컨트롤 플레인이라고 합니다. 서비스를 이용하면 요금을 내고 이 운영 작업을 맡길 수 있습니다. 직접 구축하려면 서버 비용에 더해 팀이 개발하고 운영할 시간도 확보해야 합니다.
 
-## 누가 운영할지 정하면 제품 후보를 좁힐 수 있습니다
+## 어떤 유형의 샌드박스를 골라야 할까요?
 
-[2026년 샌드박싱 가이드](https://manveerc.substack.com/p/ai-agent-sandboxing-guide)에서는 샌드박스 제품을 프리미티브, 런타임, 플랫폼으로 나눕니다. 여기서 프리미티브는 격리 기능을 구현할 때 쓰는 기본 도구입니다. 제가 제품을 고를 때 먼저 알고 싶은 건 두 가지였습니다. 운영을 우리 팀이 맡아야 하는지, 지금 쓰는 클라우드나 에이전트에 맞춰 골라야 하는지입니다. 이 기준으로 보면 제품을 네 부류로 나눌 수 있습니다.
+[2026년 샌드박싱 가이드](https://manveerc.substack.com/p/ai-agent-sandboxing-guide)에서는 샌드박스 제품을 프리미티브, 런타임, 플랫폼으로 나눕니다. 프리미티브는 격리 기능을 구현할 때 쓰는 기본 도구입니다. 저는 제품을 고르면서 두 가지를 먼저 따졌습니다. 우리 팀이 직접 운영해야 할지, 지금 쓰는 클라우드나 에이전트에 맞춰 골라야 할지입니다. 두 가지를 기준으로 보면 제품을 네 부류로 나눌 수 있습니다.
 
 | 유형                                              | 제공하는 것                                                                             | 예                                                                                                                           | 먼저 검토할 사용자              |
 | ------------------------------------------------- | --------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | ------------------------------- |
@@ -132,7 +156,14 @@ E2B는 자사 인프라를 [Apache 2.0 라이선스로 공개](https://github.co
 
 E2B와 Daytona는 할당한 vCPU와 메모리를 기준으로 초당 요금을 계산합니다. [Vercel](https://vercel.com/docs/sandbox/pricing)과 [AWS AgentCore의 서버리스 실행 환경](https://aws.amazon.com/bedrock/agentcore/pricing/)에서는 CPU를 실제로 사용한 시간에 요금을 매깁니다. 네트워크 응답 같은 입출력을 기다리며 CPU를 사용하지 않을 때는 CPU 요금이 붙지 않지만, 메모리 요금은 별도로 계산합니다.
 
-작업이 끝난 뒤의 차이도 큽니다. E2B는 샌드박스를 일시 정지한 채 기한 없이 보관할 수 있지만, Cloudflare는 휴면 상태로 들어갈 때 파일을 지웁니다. 같은 부류로 묶인 제품도 요금과 상태 보관 조건은 따로 봐야 합니다.
+<Image
+  src={cpuBillingTimeline}
+  alt="10초 중 처음과 끝의 1초씩 계산하고 가운데 8초는 API 응답을 기다리는 예시. vCPU 할당 시간은 10초, CPU 사용 시간은 2초입니다."
+  caption="vCPU 하나를 10초 동안 할당하고 그중 8초를 응답 대기에 썼다면 CPU를 실제로 사용한 시간은 2초입니다. 메모리 요금은 별도로 계산합니다."
+  wide
+/>
+
+샌드박스에 남긴 파일을 얼마나 오래 보관할 수 있는지도 제품마다 다릅니다. E2B는 샌드박스를 일시 정지한 채 기한 없이 보관할 수 있지만, Cloudflare는 휴면 상태로 들어갈 때 파일을 지웁니다. 서비스별로 요금과 상태 보관 조건은 따로 봐야 합니다.
 
 기존에 쓰는 제품과 직접 운영할 수 있는 범위를 따져 보면 후보를 줄일 수 있습니다.
 
@@ -141,15 +172,22 @@ E2B와 Daytona는 할당한 vCPU와 메모리를 기준으로 초당 요금을 �
 - 기업 안의 한 부서라면 이미 계약한 클라우드의 샌드박스부터 살펴보는 편이 좋습니다. 기존 계정과 리전, 감사 로그, 비용 청구 체계를 활용하고 보안 검토도 기존 절차에 맞춰 진행할 수 있습니다. AWS를 쓴다면 AgentCore, Azure라면 dynamic sessions, GKE라면 Agent Sandbox 애드온을 검토하면 됩니다. 새 업체를 도입할 때는 연동 작업뿐 아니라 보안 심사에 걸리는 시간도 고려해야 합니다.
 - 전사 플랫폼을 만든다면 격리 도구를 조합해 직접 구축하는 방법과 샌드박스 서비스의 직접 호스팅 옵션을 함께 검토할 수 있습니다. 데이터가 외부로 나가면 안 되는 조직은 자사 클라우드 계정에 설치하는 BYOC 방식의 E2B나 Northflank를 살펴볼 수 있습니다. 외부망과 분리된 에어갭 환경이라면 Agent Sandbox와 microsandbox가 검토 대상입니다. 직접 운영하는 범위가 넓어질수록 이미지 배포와 웜 풀, 스냅숏을 관리하는 비용도 조직이 부담해야 합니다.
 
-사용자가 맡길 작업에 따라서도 필요한 실행 환경이 달라집니다. 저장소를 수정하고 테스트하는 에이전트에는 개발 도구를 갖춘 환경이 필요하고, Docker까지 실행해야 할 때도 있습니다. Claude Code on the web과 Codex cloud는 세션마다 VM이나 컨테이너를 새로 만들고 그 안에 저장소를 복제합니다.
+사용자가 요청하는 작업에 따라서도 필요한 실행 환경이 달라집니다. 저장소를 수정하고 테스트하는 에이전트에는 개발 도구를 갖춘 환경이 필요하고, Docker까지 실행해야 할 때도 있습니다. [Claude Code on the web](https://code.claude.com/docs/en/claude-code-on-the-web)과 [Codex cloud](https://learn.chatgpt.com/docs/cloud)는 세션마다 VM이나 컨테이너를 새로 만들고 그 안에 저장소를 복제합니다.
 
 파일을 읽어 계산하고 새 파일을 만드는 작업이라면, 코드를 실행해 결과를 확인할 수 있는 코드 인터프리터만으로 충분한 경우가 많습니다. ChatGPT의 데이터 분석과 Claude의 파일 생성, Microsoft 365 Copilot의 Analyst가 그런 예입니다. 이런 제품에서는 사용자가 샌드박스를 직접 관리하지 않아도 됩니다. 파일 분석이나 생성만 처리한다면 Anthropic의 [code execution 도구](https://platform.claude.com/docs/en/agents-and-tools/tool-use/code-execution-tool)나 Azure의 코드 인터프리터 세션처럼 코드 실행에 필요한 기능을 제공하는 환경부터 검토할 수 있습니다.
 
-## 모델을 고른 뒤에는 실행 환경까지 설계해야 합니다
+## 에이전트를 어디서 실행할지도 생각해야 합니다
 
 AWS와 Azure, Google은 코드 인터프리터를 클라우드 기능으로 제공합니다. Anthropic의 code execution 도구는 조직마다 [매달 1,550시간까지 무료](https://platform.claude.com/docs/en/about-claude/pricing)로 쓸 수 있습니다. 올해 4월 공개 베타로 나온 [Claude Managed Agents](https://claude.com/blog/claude-managed-agents)는 모델이 판단하고 도구를 호출하는 과정을 반복하는 에이전트 루프와 샌드박스를 함께 운영하며, 세션 시간당 0.08달러를 받습니다. 이런 서비스를 이용하면 실행 환경을 별도로 구축하는 작업을 줄일 수 있습니다.
 
 에이전트 플랫폼을 쓰면서 도구 실행 환경은 따로 고를 수도 있습니다. Anthropic은 올해 5월에 [직접 호스팅하는 샌드박스](https://claude.com/blog/claude-managed-agents-updates) 지원을 시작했습니다. Anthropic이 에이전트 루프를 실행하고, 도구 호출은 고객이 연결한 별도의 실행 환경에서 처리합니다. [지원 목록](https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes)에는 Cloudflare, Daytona, Modal, Vercel, E2B, GKE Agent Sandbox가 들어 있습니다. Modal은 이 발표에 맞춰, 모델 루프와 코드 실행 환경을 분리하면 각각 어디까지 접근할 수 있는지 파악하기 쉬워진다고 [썼습니다](https://modal.com/blog/introducing-claude-managed-agents-with-modal-sandboxes).
+
+<Image
+  src={agentTestRoundtrip}
+  alt="서비스 제공자의 에이전트 루프가 고객이 연결한 샌드박스에 테스트 실행을 요청하고 결과를 돌려받는 과정"
+  caption="테스트는 고객이 연결한 샌드박스에서 실행합니다. 에이전트는 돌아온 결과를 보고 다음 작업을 정합니다."
+  wide
+/>
 
 샌드박스 인프라를 제공하는 사업도 성장하고 있습니다. Modal은 같은 달 시리즈 C 투자를 발표하면서 [샌드박스 매출이 전체 매출의 3분의 1을 넘는다](https://modal.com/blog/modal-series-c)고 밝혔습니다. Daytona는 올해 2월에 [모든 에이전트에게 컴퓨터를 주겠다](https://www.daytona.io/dotfiles/daytona-raises-24m-series-a-to-give-every-agent-a-computer)는 목표로 2,400만 달러를 투자받았습니다.
 
@@ -157,10 +195,22 @@ AWS와 Azure, Google은 코드 인터프리터를 클라우드 기능으로 제�
 
 클라우드 에이전트를 쓰면 서비스 제공자가 실행 환경과 접근 제한을 관리합니다. Claude Code on the web은 Git 자격 증명을 샌드박스 밖의 프록시에 보관하고, Codex cloud는 에이전트가 작업하는 동안 기본적으로 인터넷 접근을 차단합니다.
 
-로컬에서 실행하는 개발자 에이전트는 노트북 안에서 접근 범위를 제한합니다. Claude Code와 Codex CLI는 macOS의 Seatbelt나 Linux의 bubblewrap, seccomp 같은 운영체제 격리 기능을 사용합니다. [Docker Sandboxes](https://docs.docker.com/ai/sandboxes/security/)는 노트북 안에 마이크로VM을 실행해 에이전트마다 별도의 커널과 Docker 데몬을 제공합니다. 구체적인 구현은 달라도 접근할 파일과 외부 통신 대상, 자격 증명 사용 범위를 제한해야 한다는 점은 같습니다.
+로컬에서 실행하는 개발자 에이전트는 노트북 안에서 접근 범위를 제한합니다. Claude Code와 Codex CLI는 macOS의 Seatbelt나 Linux의 bubblewrap, seccomp 같은 운영체제 격리 기능을 사용합니다. [Docker Sandboxes](https://docs.docker.com/ai/sandboxes/security/)는 노트북 안에 마이크로VM을 실행해 에이전트마다 별도의 커널과 Docker 데몬을 제공합니다. 구체적인 구현은 달라도 파일과 외부 통신, 자격 증명 사용 범위를 제한해야 한다는 점은 같습니다.
 
 클라우드의 실행 환경을 고를 때는 어떤 작업을 얼마나 오래 할 수 있는지 확인해야 합니다. 짧은 계산을 처리하는 코드 인터프리터와 저장소를 복제해 몇 시간 동안 작업하는 환경은 용도가 다릅니다. AWS AgentCore Runtime은 세션당 최대 8시간 유지되는 마이크로VM을 제공하고, Azure의 코드 인터프리터 세션은 한 번의 코드 실행 시간을 220초로 제한합니다. 세션이 얼마나 오래 유지되는지와 명령 하나를 얼마나 오래 실행할 수 있는지는 따로 확인해야 합니다.
 
-사내 인프라에서 모델을 직접 운영한다면 코드 실행 환경도 별도로 준비해야 합니다. 모델은 코드를 생성할 뿐, 그 코드를 실행할 환경까지 제공하지는 않습니다. 올해 8월에 1.0이 나온 Agent Sandbox를 비롯해 microsandbox나 Kata 같은 프로젝트를 검토할 수 있습니다. 이를 이용해 직접 구축한다면 이미지 배포와 웜 풀을 포함한 운영 작업도 조직이 맡아야 합니다.
+사내 인프라에서 모델을 직접 운영한다면 코드 실행 환경도 별도로 준비해야 합니다. 모델은 코드를 생성할 뿐, 그 코드를 실행할 환경까지 제공하지는 않습니다. 올해 8월에 1.0이 나온 Agent Sandbox를 비롯해 microsandbox나 Kata 같은 프로젝트를 검토할 수 있습니다.
 
-처음에 본 Claude Code의 확인 창으로 돌아가 보겠습니다. 에이전트가 매번 묻지 않고 일하려면 어떤 파일을 읽어도 되는지, 어떤 자격 증명으로 어느 서비스에 접속해도 되는지부터 정해야 합니다. 다음 작업에 쓸 파일과 실행 상태까지 정하고 나면 어떤 샌드박스를 고를지, 운영을 어디까지 직접 맡을지도 판단하기 쉽습니다.
+E2B나 Daytona 같은 샌드박스 서비스를 사내 서버에 그대로 설치할 수 있는지는 서비스마다 다릅니다. E2B는 전체 스택을 KVM이 있는 Linux 서버 한 대에 올리는 [E2B Embed](https://github.com/e2b-dev/runtime/tree/main/embed)를 오픈소스로 공개했습니다. 반면 [E2B의 BYOC](https://docs.e2b.dev/byoc)는 AWS나 GCP, Azure 계정 안에 E2B가 설치하고 운영해 주는 방식이라 사내 서버에는 맞지 않습니다. [Daytona의 BYOC](https://www.daytona.io/docs/en/bring-your-own-compute)는 샌드박스를 자기 서버에서 실행하지만, 그 서버를 관리하는 컨트롤 플레인은 Daytona의 것을 씁니다.
+
+어느 쪽이든 직접 구축한다면 이미지 배포와 웜 풀을 포함한 운영 작업도 조직이 맡아야 합니다.
+
+## 마치며
+
+노트북에서 에이전트를 돌리면 물리적인 한계가 있습니다. 에이전트 여럿이 제 노트북의 CPU와 메모리를 나눠 쓰고, 노트북을 덮으면 작업도 멈춥니다. 거기다가 로컬 개발 환경을 갖춰 둔 사람만 쓸 수 있기도 합니다.
+
+Cursor는 에이전트마다 격리된 VM을 주는 클라우드 에이전트를 내놓으면서, 사내에서 머지하는 PR의 30% 이상을 [클라우드 샌드박스에서 혼자 일하는 에이전트가 만든다](https://cursor.com/blog/agent-computer-use)고 밝혔습니다. Stripe에서는 매주 머지되는 PR 가운데 천 개 이상을 [사내 에이전트 Minions가 처음부터 끝까지 작성합니다](https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents). 사람은 리뷰만 합니다. Minions는 운영 환경과 인터넷에서 분리해 미리 띄워 둔 개발용 머신에서 돌기 때문에 명령마다 승인을 받지 않습니다. Modal이 소개한 [Ramp의 사례](https://modal.com/blog/how-ramp-built-a-full-context-background-coding-agent-on-modal)에서는 사내 에이전트 Inspect가 세션마다 샌드박스를 하나씩 받고, 프런트엔드와 백엔드 저장소에 머지되는 PR의 절반가량이 Inspect에서 시작됩니다.
+
+위 서비스이나 기능은 모두 로컬(노트북)에서 동작하는게 아닙니다. Stripe 엔지니어는 주로 Slack에서 에이전트를 시작하고, Cursor의 클라우드 에이전트는 웹과 모바일, Slack, GitHub에서 부를 수 있습니다. Ramp에서는 제품 매니저와 디자이너도 Slack이나 웹에서 요청을 보냅니다.
+
+일반 사용자는 앞으로도 노트북 같은 로컬 환경이 기본일 겁니다. 그래도 에이전트 일의 비중은 클라우드 서비스나 서버 같은 리모트 환경으로 점점 옮겨 갈 거라고 봅니다. 리모트에서는 어떤 기기를 쓰든 누구나 일을 맡길 수 있습니다. 그리고 에이전트가 동작하는 컴퓨터가 샌드박스입니다. 앞의 세 회사에서 보듯 이미 그렇게 되고 있습니다.
