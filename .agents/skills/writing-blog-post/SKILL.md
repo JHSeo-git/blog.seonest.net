@@ -27,7 +27,7 @@ so what you write here is what the reviewer will accept.
 ### 1. Load the principles
 
 Read `.agents/references/writing-principles.md` — it covers voice, structure,
-analogy, readability, and anti-patterns in one file.
+sources, analogy, readability, and anti-patterns in one file.
 
 Treat it as the operating manual for the rest of this skill.
 
@@ -56,7 +56,11 @@ For each section:
 3. If the section explains a concept on the Analogy section's required list,
    add one analogy. Share mechanism, not appearance. State the limit.
 4. Place code or diagrams _after_ the claim they support, never before.
-5. For Korean prose, run steps 1–3 and 5 of `natural-korean` on the section
+5. Open the primary source for every statement about how a product behaves
+   and for every quote in the section, and apply the Sources section. Done
+   when each one names its version or date and matches the source as it
+   reads today.
+6. For Korean prose, run steps 1–3 and 5 of `natural-korean` on the section
    before moving on. Its step 4 sweep runs once, over the whole draft, after
    the last section.
 

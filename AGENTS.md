@@ -78,6 +78,8 @@ export const metadata = {
   (publication date and author only; provided globally via `mdx-components.tsx`, no import needed).
   Keep `modifiedTime` in metadata for Open Graph and sitemap; it is not displayed in the meta row.
 - Slug: kebab-case folder name
+- Editing a post's prose, at any size: first read the Voice and Sources sections of
+  `.agents/references/writing-principles.md`. Korean prose also goes through `natural-korean`.
 
 ## New Blog Post Workflow
 

@@ -34,7 +34,7 @@ Announce the chosen mode in one line before doing any work:
 ## 3. Load the principles
 
 Read `.agents/references/writing-principles.md` — it covers voice, structure,
-analogy, readability, and anti-patterns in one file.
+sources, analogy, readability, and anti-patterns in one file.
 
 For a Korean draft, load the user-scoped `natural-korean` skill. Read
 `TELLS.md` beside its `SKILL.md` for detection criteria, and use "How Korean
@@ -52,6 +52,11 @@ in the main agent.
   lens — for example, one hunting 직역 against `natural-korean`'s
   `TELLS.md`, one reading aloud for rhythm, register consistency, and
   repetition. Add lenses when the draft warrants them.
+- When the post describes a product's behavior or quotes a source, add a
+  source lens: that subagent opens the current primary source for every
+  such statement and quote and checks each against the Sources section of
+  the principles. Its findings carry the source URL and the passage that
+  settles them.
 - Brief each subagent adversarially: its job is to find as many violations
   as possible; defending the draft counts as failure.
 - Each subagent must read the principles file and, for a Korean draft,
@@ -95,6 +100,14 @@ values (dates, slugs, canonical paths), not display copy.
 - Apply a fix automatically only when the rule violation is unambiguous.
 - Downgrade ambiguous cases (analogy fitness, claims rooted in the user's
   first-person experience, intentional repetition) to the review-only list.
+- A sentence the user says they wrote or rewrote takes spacing and spelling
+  fixes only; every other finding on it goes to the review-only list.
+- A source-lens finding that changes a fact goes to the review-only list
+  with its URL: a changed fact can remove the ground an argument stands on,
+  and the author decides how the argument moves.
+- A fix that changes the opening's example, a term, or a number also
+  updates every later reference to it, in the body, the closing, the title,
+  and the description.
 - Cap auto-applied fixes at 30 per run. If exceeded, apply the highest-impact
   fixes first and report the rest in review-only format with a "further
   review needed" notice.
@@ -104,12 +117,17 @@ values (dates, slugs, canonical paths), not display copy.
 ### Auto-fix mode (default)
 
 1. Apply each fix via `Edit`.
-2. Print a change summary in the form
+2. Verify as `AGENTS.md` prescribes, and also run
+   `bunx prettier --check <file>` (a doubled or trailing space fails it) and
+   confirm the served page shows no literal `**`.
+3. Print a change summary in the form
    `<file:line> — [rule] before → after / one-line reason`.
-3. If more than five entries, group by section and show counts.
-4. Append a "review recommended" section listing items where automatic
+4. If more than five entries, group by section and show counts.
+5. List every sentence you added that states your own inference, one found
+   in neither the original nor a source, so the user can confirm it.
+6. Append a "review recommended" section listing items where automatic
    judgment was unsafe (ambiguous cases, items beyond the cap).
-5. Note findings rejected during adjudication, each with its reason, so the
+7. Note findings rejected during adjudication, each with its reason, so the
    user can overrule.
 
 ### Review-only mode
