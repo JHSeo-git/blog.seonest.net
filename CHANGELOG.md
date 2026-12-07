@@ -2,6 +2,7 @@
 
 ## 2026-12-07
 
+- Archive “내가 책임질 수 있는 만큼만 맡기기”, “AIDLC — AI가 만들고 사람이 확인한다”, and “에이전트는 어떤 개발 사이클을 따르는가”.
 - Illustrate worker coordination, shared and personal project spaces, and four ways to grant agent permissions in “Multiplayer for Agents”.
 - Add “Multiplayer for Agents”, a follow-up to “Workspaces for Agents” that compares Grok Build Projects, Claude Projects, Amp Spaces, Vercel Board, Ace, Loom, and Buzz on five multiplayer criteria and lists what tools and teams need to work this way.
 - Update dependencies to the latest compatible versions, including Next.js 16.5.0; ESLint 9 and TypeScript 6 stay pinned because typescript-eslint and the React, import, and jsx-a11y lint plugins do not support the newer majors yet.
