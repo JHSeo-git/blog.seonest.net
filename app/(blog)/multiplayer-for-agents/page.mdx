@@ -1,4 +1,7 @@
 import taskBoard from "./grok-build-projects-task-board.webp"
+import coordinatorWorkers from "./coordinator-workers.webp"
+import projectAndPersonal from "./project-and-personal.webp"
+import agentIdentities from "./agent-identities.webp"
 
 export const metadata = {
   title: "Multiplayer for Agents",
@@ -36,7 +39,10 @@ export const metadata = {
 - Microsoft Copilot의 [Autopilot](https://www.microsoft.com/en-us/copilot/blog/2026/11/17/copilot-at-microsoft-ignite-expanding-whats-possible-with-intelligence-built-for-work/)은 사용자 한 사람을 대신해 스스로 일하는 에이전트입니다. Teams 채널을 지켜보거나 반복 업무를 돌리고, 동료처럼 @멘션으로 부를 수 있습니다.
 - ChatGPT의 [워크스페이스 에이전트](https://openai.com/index/introducing-workspace-agents-in-chatgpt/)는 팀이 한 번 만들어 조직 안에서 함께 쓰는 에이전트입니다. 클라우드에서 돌고, ChatGPT나 Slack에서 부릅니다.
 
-{/* TODO: 이미지 - 코디네이터 에이전트 하나가 워커 에이전트 여럿에게 일을 나눠 주고, 워커들이 같은 프로젝트 메모리를 읽고 쓰는 구조 */}
+<Image
+  src={coordinatorWorkers}
+  alt="코디네이터 한 명이 워커 셋에게 일을 나눠 줍니다. 세 워커는 모두 같은 프로젝트 메모리를 읽고 씁니다."
+/>
 
 에이전트가 하는 일을 사람들은 어디에서 함께 보고, 어디에서 의견을 나눌까요?
 
@@ -165,7 +171,10 @@ Grok Build Projects는 에이전트가 사용하는 공간을 둘로 나눕니�
 
 코디네이터는 내 선호와 스킬 가운데 이 프로젝트에서 일하는 방식에 해당하는 항목을 프로젝트 규칙으로 옮기자고 제안할 수 있습니다. 그리고 내가 승인한 항목만 옮깁니다.
 
-{/* TODO: 이미지 - Grok Build Projects에서 팀이 함께 쓰는 것(태스크 보드, 공유 컨텍스트, 프로젝트 규칙)과 팀원 각자에게 남는 것(채팅, 에이전트, 개인 선호)을 양쪽으로 나눈 그림 */}
+<Image
+  src={projectAndPersonal}
+  alt="Grok Build Projects에서 팀은 태스크 보드, 컨텍스트, 프로젝트 규칙을 함께 씁니다. 채팅, 에이전트, 개인 선호는 팀원마다 따로 관리합니다."
+/>
 
 지난 글에서 팀 도구라면 개인의 메모리와 팀의 메모리를 나눠 관리할 수 있어야 한다고 했습니다. 공유 컨텍스트는 사람이 따로 정리해 넣지 않아도 에이전트가 알아서 작성합니다. 에이전트가 일하면서 조사한 내용이나 코드베이스에서 알아낸 것을 [스스로 작성합니다](https://docs.grok.com/build/agents-window/agent/projects#shared-context). 예를 들어 한 에이전트가 어떤 서비스를 테스트하는 방법을 알아내면, 그 뒤로는 다른 팀원의 에이전트도 그 방법을 그대로 가져다 쓸 수 있습니다.
 
@@ -199,7 +208,10 @@ Grok Build Projects는 이름도 따로 붙이지 않습니다. 팀원의 채팅
 
 > Buzz 문서는 2026년 12월 2일의 main 브랜치 기준으로 읽었습니다. NIP-OA는 아직 초안이고, 저장소 단위로 에이전트의 권한을 더 좁히는 grant는 [앞으로 만들 기능](https://github.com/block/buzz/blob/main/VISION_GOVERNANCE.md)으로 적혀 있습니다.
 
-{/* TODO: 이미지 - 에이전트 계정을 다루는 네 가지 방식(사람 권한 그대로, 팀 소유 서비스 계정, 에이전트별 ID, 사람과 같은 키) 비교 */}
+<Image
+  src={agentIdentities}
+  alt="에이전트가 사용자의 권한을 빌리는 방식, 팀 소유 서비스 계정을 쓰는 방식, 에이전트마다 ID를 받는 방식, 사람과 같은 종류의 키를 각자 갖는 방식을 비교한 그림"
+/>
 
 | 서비스              | 에이전트 이름                              | 에이전트 권한                                                                               |
 | ------------------- | ------------------------------------------ | ------------------------------------------------------------------------------------------- |
