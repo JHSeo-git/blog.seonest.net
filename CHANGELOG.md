@@ -1,8 +1,36 @@
 # Changelog
 
+## 2026-12-07
+
+- Add “Multiplayer for Agents”, a follow-up to “Workspaces for Agents” that compares Grok Build Projects, Claude Projects, Amp Spaces, Vercel Board, Ace, Loom, and Buzz on five multiplayer criteria and lists what tools and teams need to work this way.
+
 ## 2026-12-02
 
-- Draft "Multiplayer for Agents", a follow-up to "Workspaces for Agents" that checks Grok Build (formerly Cursor) Projects, the new Claude Projects, Amp Spaces, Vercel Board, and Buzz against its six requirements for team agent tools.
+- Illustrate kernel isolation, credential proxying, CPU billing, and test execution in “Sandboxes for Agents” and move the tool-call diagram next to the spreadsheet example.
+- Close “Sandboxes for Agents” with a section on agents moving off the laptop, citing Cursor, Stripe, and Ramp, and note which sandbox services can be installed on in-house servers.
+- Update “Wikis for Agents” for OKF v0.2 and v0.3, the spec's move to its own organization, and openwiki through v0.9.0.
+- Rewrite the opening of the post on delegating only what you can review, and unpack its vibe coding and backpressure passages.
+- Tighten “Wikis for Agents”: new section titles, a closing that quotes Karpathy on why wikis get abandoned, and a collapsed aside on personal usage.
+- Note in “Workspaces for Agents” that Orca and T3 Code now let teammates join in.
+- Add voice and source-checking rules to the blog writing principles, a source lens to the review skill, and a pointer to both from `AGENTS.md`.
+- Update dependencies to the latest compatible versions, including Next.js 16.4.6, which clears every open security advisory; ESLint 9 and TypeScript 6 stay pinned for lint-plugin compatibility.
+
+## 2026-12-01
+
+- Update the opening of the sandboxes post for current Claude Code defaults: auto mode decides whether to ask, and the sandbox, off by default, decides what a command can reach.
+- Clarify in the sandboxes post that the token savings come from running code rather than from the sandbox, and add Claude Code's experimental Code Mode.
+
+## 2026-11-30
+
+- Clarify the Agent Development Lifecycle post with a shopping chatbot example that connects production traces to evaluation before the next deploy.
+- Rewrite the AIDLC post's opening around one feature that is coded in two days but still ships on day ten, and say what the post covers.
+- Update the AIDLC post for AI-DLC 2.11: the `/aidlc` command and installer, five phases with workflow profiles, the Operation phase, the four tenets, and automatic Construction checkpoints.
+- Move the RDF rationale under the RDF section and rewrite the closing of the ontologies post.
+- Polish the Korean prose of the post on delegating only what you can review.
+
+## 2026-11-25
+
+- Polish the Korean prose across seven published blog posts, including the opening and closing sections on ontologies and shared agent workspaces.
 
 ## 2026-11-24
 
