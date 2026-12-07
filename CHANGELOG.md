@@ -3,6 +3,7 @@
 ## 2026-12-07
 
 - Add “Multiplayer for Agents”, a follow-up to “Workspaces for Agents” that compares Grok Build Projects, Claude Projects, Amp Spaces, Vercel Board, Ace, Loom, and Buzz on five multiplayer criteria and lists what tools and teams need to work this way.
+- Update dependencies to the latest compatible versions, including Next.js 16.5.0; ESLint 9 and TypeScript 6 stay pinned because typescript-eslint and the React, import, and jsx-a11y lint plugins do not support the newer majors yet.
 
 ## 2026-12-02
 
