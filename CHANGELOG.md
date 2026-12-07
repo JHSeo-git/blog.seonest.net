@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-07
+
+- Add “Multiplayer for Agents”, a follow-up to “Workspaces for Agents” that compares Grok Build Projects, Claude Projects, Amp Spaces, Vercel Board, Ace, Loom, and Buzz on five multiplayer criteria and lists what tools and teams need to work this way.
+
 ## 2026-12-02
 
 - Illustrate kernel isolation, credential proxying, CPU billing, and test execution in “Sandboxes for Agents” and move the tool-call diagram next to the spreadsheet example.
