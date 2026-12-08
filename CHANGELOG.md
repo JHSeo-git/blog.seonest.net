@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-09
+
+- Show post dates with a two-digit month (“2026년 07월”) on the home list and in the post header so the dates line up, and set the header date in tabular figures.
+
 ## 2026-12-07
 
 - Archive “내가 책임질 수 있는 만큼만 맡기기”, “AIDLC — AI가 만들고 사람이 확인한다”, and “에이전트는 어떤 개발 사이클을 따르는가”.

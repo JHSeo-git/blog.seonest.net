@@ -20,7 +20,9 @@ export function PostMeta({ createdAt }: PostMetaProps) {
         />
       </svg>
       <span className="flex items-baseline gap-2">
-        <time dateTime={createdAt}>{formatPostDate(createdAt)}</time>
+        <time dateTime={createdAt} className="tabular-nums">
+          {formatPostDate(createdAt)}
+        </time>
         <span aria-hidden>·</span>
         <span>seonest</span>
       </span>
