@@ -14,17 +14,12 @@ export type Post = {
 
 const CATEGORIES: PostCategory[] = ["blog", "notes"]
 
-// "2026-07-19T12:44:44Z" → "2026년 7월"
-const postDateFormatter = new Intl.DateTimeFormat("ko-KR", {
-  year: "numeric",
-  month: "long",
-  timeZone: "UTC",
-})
-
+// "2026-07-19T12:44:44Z" → "2026년 07월". 월은 두 자리로 맞춰 목록에서 날짜 폭이 같게 한다.
 export function formatPostDate(date: string): string {
   const d = new Date(date)
   if (Number.isNaN(d.getTime())) return date
-  return postDateFormatter.format(d)
+  const month = String(d.getUTCMonth() + 1).padStart(2, "0")
+  return `${d.getUTCFullYear()}년 ${month}월`
 }
 
 // 번들러가 정적으로 분석할 수 있도록 카테고리별 import 경로를 분기한다.
