@@ -2,6 +2,7 @@
 
 ## 2026-12-16
 
+- Replace ESLint and Prettier with oxlint (type-aware via oxlint-tsgolint) and oxfmt: the old rules carry over except seven with no oxlint equivalent, the correctness category is now on, the format scope still skips md/mdx, `import/no-duplicates` stands in for the import merging Prettier did, and oxfmt keeps CSS side-effect imports at the end of the import block and puts `repository` after `author` in `package.json`.
 - Update dependencies to the latest compatible versions, including Next.js 16.5.2, which patches the December 15 security advisories; ESLint 9 and TypeScript 6 stay pinned because typescript-eslint and the React, import, and jsx-a11y lint plugins still do not support the newer majors.
 
 ## 2026-12-09
