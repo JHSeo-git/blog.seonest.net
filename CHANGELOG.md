@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-16
+
+- Update dependencies to the latest compatible versions, including Next.js 16.5.2, which patches the December 15 security advisories; ESLint 9 and TypeScript 6 stay pinned because typescript-eslint and the React, import, and jsx-a11y lint plugins still do not support the newer majors.
+
 ## 2026-12-09
 
 - Show post dates with a two-digit month (“2026년 07월”) on the home list and in the post header so the dates line up, and set the header date in tabular figures.
