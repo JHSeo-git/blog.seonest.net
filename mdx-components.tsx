@@ -26,6 +26,8 @@ function stripWhitespaceChildren(children: ReactNode) {
 const linkClassName =
   "text-nav decoration-nav/30 hover:text-body-secondary hover:decoration-body-secondary/30 underline underline-offset-2 transition-colors duration-200"
 
+// Element overrides receive their children through `props`, which this a11y rule cannot see.
+// oxlint-disable jsx-a11y/heading-has-content
 const components = {
   h1: (props: HeadingProps) => (
     <h1
@@ -111,6 +113,7 @@ const components = {
   Image,
   Video,
 }
+// oxlint-enable jsx-a11y/heading-has-content
 
 declare global {
   type MDXProvidedComponents = typeof components

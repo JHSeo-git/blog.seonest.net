@@ -1,0 +1,82 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "endOfLine": "lf",
+  "tabWidth": 2,
+  "trailingComma": "es5",
+  "singleQuote": false,
+  "semi": false,
+  "printWidth": 100,
+  "sortImports": {
+    "newlinesBetween": false,
+    "customGroups": [
+      {
+        "groupName": "react",
+        "elementNamePattern": ["react", "react/**"]
+      },
+      {
+        "groupName": "next",
+        "elementNamePattern": ["next", "next/**"]
+      },
+      {
+        "groupName": "types",
+        "elementNamePattern": ["types"]
+      },
+      {
+        "groupName": "alias-types",
+        "elementNamePattern": ["@/types/**"]
+      },
+      {
+        "groupName": "alias-lib",
+        "elementNamePattern": ["@/lib/**"]
+      },
+      {
+        "groupName": "alias-hooks",
+        "elementNamePattern": ["@/hooks/**"]
+      },
+      {
+        "groupName": "alias-components-ui",
+        "elementNamePattern": ["@/components/ui/**"]
+      },
+      {
+        "groupName": "alias-components",
+        "elementNamePattern": ["@/components/**"]
+      },
+      {
+        "groupName": "alias-app",
+        "elementNamePattern": ["@/app/**"]
+      }
+    ],
+    "groups": [
+      "builtin",
+      "react",
+      "next",
+      ["external", "internal", "subpath", "unknown"],
+      {
+        "newlinesBetween": true
+      },
+      "types",
+      "alias-types",
+      {
+        "newlinesBetween": true
+      },
+      "alias-lib",
+      "alias-hooks",
+      "alias-components-ui",
+      "alias-components",
+      "alias-app",
+      {
+        "newlinesBetween": true
+      },
+      ["parent", "sibling", "index"],
+      {
+        "newlinesBetween": true
+      },
+      ["side_effect", "side_effect_style"]
+    ]
+  },
+  "sortPackageJson": {
+    "sortScripts": true
+  },
+  "sortTailwindcss": {},
+  "ignorePatterns": ["renovate.json", "dist", "node_modules", ".next", "build", ".source"]
+}

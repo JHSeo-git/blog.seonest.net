@@ -118,7 +118,7 @@ values (dates, slugs, canonical paths), not display copy.
 
 1. Apply each fix via `Edit`.
 2. Verify as `AGENTS.md` prescribes, and also run
-   `bunx prettier --check <file>` (a doubled or trailing space fails it) and
+   `bunx oxfmt --check <file>` (a doubled or trailing space fails it) and
    confirm the served page shows no literal `**`.
 3. Print a change summary in the form
    `<file:line> — [rule] before → after / one-line reason`.

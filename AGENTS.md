@@ -17,11 +17,11 @@ bun install           # Install dependencies (Bun is the package manager)
 bun run dev           # Dev server
 bun run build         # Production build
 bun run start         # Serve production build
-bun run lint          # ESLint
+bun run lint          # oxlint (type-aware via oxlint-tsgolint)
 bun run lint:fix      # Auto-fix lint issues
 bun run typecheck     # TypeScript check (tsc --noEmit)
-bun run format:check  # Check Prettier formatting
-bun run format:write  # Apply Prettier formatting
+bun run format:check  # Check oxfmt formatting (code, JSON, CSS; not md/mdx)
+bun run format:write  # Apply oxfmt formatting
 ```
 
 ## Architecture
@@ -93,11 +93,13 @@ export const metadata = {
 ## Conventions
 
 - Commits: Conventional Commits with scopes (e.g., `feat(nav):`)
-- Code style is config-driven (Prettier/ESLint) — just run the commands above
+- Code style is config-driven (`.oxfmtrc.json`/`.oxlintrc.json`) — just run the commands above.
+  oxfmt moves side-effect imports (CSS) to the end of the import block; keep CSS imports last.
 - Node 26 LTS (`.nvmrc`), Bun as package manager; cold builds download fonts (network)
 
 ## Dependency Pins
 
-- `eslint` is pinned to `^9` and `typescript` to `^6` on purpose: typescript-eslint
-  does not support TS 7 yet, and eslint-plugin-react (pulled in by eslint-config-next)
-  crashes on ESLint 10. Verify ecosystem support before bumping either.
+- `oxlint`, `oxfmt`, and `oxlint-tsgolint` are pinned to exact versions (oxfmt is still
+  0.x); bump them together and rerun `lint` and `format:check`.
+- `typescript` stays on `^6`: lint no longer depends on it (tsgolint bundles its own
+  TypeScript), but Next.js's build-time type check has not been verified on TS 7.

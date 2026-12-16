@@ -6,5 +6,8 @@
   "editor.quickSuggestions": {
     "strings": "on"
   },
-  "tailwindCSS.classFunctions": ["cva", "cn"]
+  "tailwindCSS.classFunctions": ["cva", "cn"],
+  "[javascript][javascriptreact][typescript][typescriptreact][json][jsonc][tailwindcss]": {
+    "editor.defaultFormatter": "oxc.oxc-vscode"
+  }
 }
