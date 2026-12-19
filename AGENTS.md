@@ -95,7 +95,7 @@ export const metadata = {
 - Commits: Conventional Commits with scopes (e.g., `feat(nav):`)
 - Code style is config-driven (`.oxfmtrc.json`/`.oxlintrc.json`) — just run the commands above.
   oxfmt moves side-effect imports (CSS) to the end of the import block; keep CSS imports last.
-- Node 26 LTS (`.nvmrc`), Bun as package manager; cold builds download fonts (network)
+- Node 26 LTS (`.nvmrc`), Bun 1.5 as package manager (`packageManager`); cold builds download fonts (network)
 
 ## Dependency Pins
 
